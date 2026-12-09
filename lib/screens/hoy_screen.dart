@@ -39,7 +39,9 @@ class _HoyScreenState extends State<HoyScreen> {
   }
 
   void _recargar() {
-    if (mounted) setState(() => _datos = _cargar());
+    if (mounted) setState(() {
+      _datos = _cargar();
+    });
   }
 
   Future<_DatosHoy> _cargar() async {

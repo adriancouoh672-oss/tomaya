@@ -35,7 +35,9 @@ class _MedicamentosScreenState extends State<MedicamentosScreen> {
 
   void _recargar() {
     if (mounted) {
-      setState(() => _meds = MedicamentoService.instancia.listar());
+      setState(() {
+      _meds = MedicamentoService.instancia.listar();
+    });
     }
   }
 
@@ -58,6 +60,7 @@ class _MedicamentosScreenState extends State<MedicamentosScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Medicamentos')),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'fab_medicamentos', // etiqueta única: dos botones flotantes conviven
         onPressed: () => _abrirFormulario(),
         backgroundColor: AppColors.acento,
         foregroundColor: Colors.white,

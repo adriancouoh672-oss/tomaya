@@ -4,34 +4,33 @@ App móvil Android (Flutter + Supabase) que recuerda a cada persona la hora de t
 
 **Proyecto final · Desarrollo de aplicaciones móviles · Modalidad A (proyecto nuevo)**
 
-| Integrante | Rol principal |
-| --- | --- |
-| _(nombre)_ | Líder · análisis y documentación |
-| _(nombre)_ | Interfaz (pantallas, tema, navegación) |
-| _(nombre)_ | Lógica y servicios (notificaciones, agenda, historial) |
-| _(nombre)_ | Base de datos, seguridad y pruebas |
+**Desarrollador:** Rosado Couoh Adrian Fernando. Proyecto individual autorizado por el docente: análisis, diseño, desarrollo, base de datos, pruebas y documentación.
 
 ---
 
 ## Funciones del MVP
 
-1. Registro e inicio de sesión (Supabase Auth, correo y contraseña).
-2. Alta, edición, pausa y eliminación de medicamentos: nombre, dosis, pastillas por toma, horas, existencias, fechas y **foto de la caja** (cámara).
-3. **Recordatorio local** a la hora exacta, con botones *Tomado* y *Posponer 10 min* (funciona sin internet y con la app cerrada).
-4. Agenda de **Hoy**: tomas pendientes, tomadas y omitidas, con progreso del día.
-5. **Aviso de existencias** cuando quedan pastillas para 3 días o menos.
-6. **Historial** de 7 o 30 días con % de cumplimiento por día y por medicamento.
+1. Registro e inicio de sesión (Supabase Auth, correo y contraseña) y **bienvenida** que explica cada permiso.
+2. Medicamentos de **cualquier tipo** (pastilla, cápsula, jarabe, gotas, inyección, crema, inhalador, sobre, otro) con unidad, cantidad por toma con decimales, concentración, existencias opcionales, fechas y **foto de la caja** (cámara).
+3. **Frecuencias reales:** diario a horas fijas, cada X horas, días de la semana, cada N días o según necesidad.
+4. **Recordatorio local** a la hora exacta, con botones *Tomado* y *Posponer 10 min* (llega sin internet y con la app cerrada).
+5. Agenda de **Hoy**: tomas pendientes, tomadas y omitidas, progreso del día y sección *Según necesidad*.
+6. **Modo sin internet:** las tomas se guardan en el teléfono y se sincronizan solas al volver la conexión.
+7. **Aviso de existencias** cuando alcanzan para 3 días o menos, y botón *Compré más* en el detalle.
+8. **Historial** de 7 o 30 días y **reporte PDF para el médico** que se comparte por WhatsApp o correo.
 
 ## Tecnologías
 
 | Componente | Uso |
 | --- | --- |
-| Flutter 3.24+ / Dart 3.3+ | Interfaz, navegación, validaciones, APK |
+| Flutter 3.47 / Dart 3.13 | Interfaz, navegación, validaciones, APK |
 | Supabase Auth | Cuentas de usuario |
 | Supabase Postgres + RLS | Medicamentos y tomas; cada usuario solo ve lo suyo |
 | Supabase Storage (privado) | Fotos de las cajas |
 | flutter_local_notifications + timezone | Recordatorios programados en el teléfono |
 | image_picker | Foto con la cámara |
+| shared_preferences | Copia local y cola de tomas sin conexión |
+| pdf + printing | Reporte PDF y menú de compartir |
 
 ## Estructura
 
@@ -115,7 +114,11 @@ El archivo queda en `build/app/outputs/flutter-apk/app-release.apk`. Cópienlo a
 - Sin secretos en el repositorio: `env.json`, `key.properties` y `*.jks` están en `.gitignore`.
 
 ## Fuera del alcance (siguiente versión)
-Sincronización sin internet de las tomas (hoy se muestra error y no se confirma), cuidadores que reciben avisos, frecuencias "cada X horas" o días específicos, exportar el historial a PDF, versión iOS.
+- Cuidadores o familiares que reciben aviso si se omite una toma (requiere notificaciones push desde un servidor).
+- Varios perfiles (por ejemplo, yo y mamá) en una misma cuenta.
+- Agregar o editar medicamentos sin internet (hoy solo las tomas funcionan sin conexión).
+- Escanear el código de barras de la caja y widget de pantalla de inicio.
+- Versión iOS y publicación en Google Play.
 
 ## Flujo de trabajo en GitHub
-Ramas `feature/<función>` → Pull Request → revisión de otro integrante → merge a `main`. Detalle en `docs/05_plan_y_colaboracion.md`.
+Ramas `feature/<función>` → commits pequeños → Pull Request con descripción y pruebas → revisión documentada → merge a `main`. Detalle en `docs/05_plan_y_colaboracion.md`.
