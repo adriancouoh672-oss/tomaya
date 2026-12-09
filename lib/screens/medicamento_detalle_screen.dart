@@ -123,7 +123,9 @@ class _MedicamentoDetalleScreenState extends State<MedicamentoDetalleScreen> {
         ],
       ),
     );
-    ctrl.dispose();
+    // Se libera después de la animación de cierre del diálogo: liberarlo
+    // de inmediato rompía la pantalla (el campo aún estaba visible).
+    Future.delayed(const Duration(seconds: 1), ctrl.dispose);
     if (cantidad == null) return;
     setState(() => _ocupado = true);
     try {

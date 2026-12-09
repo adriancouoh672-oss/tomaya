@@ -49,7 +49,9 @@ class _HistorialScreenState extends State<HistorialScreen> {
   }
 
   void _recargar() {
-    if (mounted) setState(() => _reporte = _cargar());
+    if (mounted) setState(() {
+      _reporte = _cargar();
+    });
   }
 
   Future<_Reporte> _cargar() async {
@@ -65,6 +67,7 @@ class _HistorialScreenState extends State<HistorialScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Historial')),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'fab_reporte', // etiqueta única: dos botones flotantes conviven
         onPressed: _generando ? null : _compartirPdf,
         backgroundColor: AppColors.acento,
         foregroundColor: Colors.white,

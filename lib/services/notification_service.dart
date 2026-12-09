@@ -90,8 +90,15 @@ class NotificationService {
     final android = _plugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
     if (android == null) return true;
-    final ok = await android.requestNotificationsPermission();
-    return ok ?? true;
+    try {
+      final ok = await android.requestNotificationsPermission();
+      return ok ?? true;
+    } on PlatformException catch (e) {
+      // Ya hay una solicitud abierta (por ejemplo, al cambiar de cuenta
+      // con el aviso del sistema en pantalla): no se repite.
+      debugPrint('Solicitud de permiso omitida: ${e.code}');
+      return true;
+    }
   }
 
   /// Borra todos los recordatorios y los vuelve a crear con la lista
