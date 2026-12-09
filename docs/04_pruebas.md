@@ -23,7 +23,7 @@ Evidencia: captura en `docs/evidencias/<ID>.png`, tomada con el script de captur
 
 | ID | Tipo | Pasos | Resultado esperado | Resultado obtenido | ✔ y evidencia |
 | --- | --- | --- | --- | --- | --- |
-| P01 | Instalación | Instalar `TomaYa.apk` firmado y abrir | Abre en Iniciar sesión, sin cierres | Abre en Iniciar sesión, sin cierres (APK de prueba; repetir con el firmado) | ✔ `P01_inicio_sesion.png` |
+| P01 | Instalación | Instalar `TomaYa.apk` firmado y abrir | Abre en Iniciar sesión, sin cierres | `entrega/TomaYa.apk` firmado (62 MB, 09/12/2026): `adb install` → Success; abre en Iniciar sesión, sin cierres | ✔ `P01_inicio_sesion.png` |
 | P02 | Flujo principal | Registrarse y recorrer la bienvenida | Explica y pide notificaciones; entra a Hoy | Bienvenida de 3 pasos y entrada a Hoy | ✔ `P02a`, `P20`, `P02b`, `P02c` |
 | P03 | Flujo principal | Agregar cápsula *cada 8 horas* desde una hora cercana, con foto | Se generan 3 horas; aparece en Medicamentos y Hoy | Se generan 00:00, 08:00 y 16:00; aparece en la lista y en Hoy | ✔ `P03a_formulario_cada_8_horas.png`, `P03b_lista_medicamentos.png` |
 | P04 | Flujo principal | Agregar jarabe 5 ml, 120 ml en existencia | Se guarda con unidad ml y decimales | Jarabe 7.5 ml, 120 ml, cada 12 h (08:00 y 20:00) | ✔ `P04a_formulario_jarabe.png` |

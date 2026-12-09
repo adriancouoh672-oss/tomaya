@@ -45,5 +45,6 @@ Proyecto individual autorizado por el docente. **Rosado Couoh Adrian Fernando** 
 | 08/12/2026 | Frecuencias reales y modo sin internet | Hecho |
 | 08/12/2026 | Detalle del medicamento y bienvenida con permisos | Hecho |
 | 09/12/2026 | Reporte PDF para el médico; repositorio en GitHub | Hecho |
-| | APK firmado y pruebas en teléfono real | Pendiente |
-| | Matriz de pruebas con capturas y ensayo de la exposición | Pendiente |
+| 09/12/2026 | Prueba de integración con 20 capturas; 4 defectos corregidos; Pull Request unido; APK firmado | Hecho |
+| 09/12/2026 | Matriz de pruebas: 17 de 20 con evidencia | Hecho |
+| | Entrevistas a usuarios y ensayo de la exposición | Pendiente |
